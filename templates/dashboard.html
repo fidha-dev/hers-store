@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Playfair+Display&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5efe6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display';
+            color: #4b2e2e;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="file"] {
+            background: #fafafa;
+            border: 1px dashed #aaa;
+        }
+
+        button {
+            background: #a67c52;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #8c6239;
+        }
+
+        .product-item, .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-item img {
+            width: 50px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .delete {
+            color: red;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .delete:hover {
+            text-decoration: underline;
+        }
+
+        .order-box {
+            background: #fafafa;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        .view-orders-btn {
+            margin-bottom: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Admin Dashboard</h2>
+
+    <!-- VIEW ORDERS BUTTON -->
+    <a href="/orders">
+        <button class="view-orders-btn">View Orders 📦</button>
+    </a>
+
+    <!-- ADD PRODUCT -->
+    <div class="card">
+        <h3>Add New Product</h3>
+
+        <form action="/add_product" method="POST" enctype="multipart/form-data">
+
+            <input name="name" placeholder="Product Name" required>
+
+            <input name="price" type="number" placeholder="Price" required>
+
+            <input type="file" name="image" required>
+
+            <input name="category" placeholder="Category (Casual / Evening / Party)" required>
+
+            <button>Add Product</button>
+        </form>
+    </div>
+
+    <!-- PRODUCT LIST -->
+    <div class="card">
+        <h3>Products</h3>
+
+        {% for p in products %}
+        <div class="product-item">
+
+            <div class="product-info">
+                <img src="{{ url_for('static', filename='images/' + p.image) }}">
+                <span>{{ p.name }} - ₹{{ p.price }}</span>
+            </div>
+
+            <a class="delete" href="/delete/{{ p.id }}">Delete</a>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

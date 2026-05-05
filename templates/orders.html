@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orders</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5efe6;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #4b2e2e;
+            text-align: center;
+        }
+
+        .order {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 10px;
+            max-width: 700px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .items {
+            margin-top: 10px;
+            padding-left: 10px;
+        }
+
+        .item {
+            border-bottom: 1px solid #ddd;
+            padding: 6px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Orders 📦</h2>
+
+{% for data in order_data %}
+<div class="order">
+
+    <p><strong>Customer:</strong> {{ data["order"].customer_name }}</p>
+    <p><strong>Address:</strong> {{ data["order"].address }}</p>
+    <p><strong>Total:</strong> ₹{{ data["order"].total }}</p>
+
+    <h4>Items:</h4>
+
+    <div class="items">
+        {% for item in data["items"] %}
+        <div class="item">
+            {{ item.product_name }} 
+            (Qty: {{ item.quantity }}) 
+            - ₹{{ item.price }}
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endfor %}
+
+</body>
+</html>

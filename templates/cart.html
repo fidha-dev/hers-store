@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f5efe6;
+            margin: 0;
+        }
+
+        .container {
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #4b2e2e;
+        }
+
+        table {
+            margin: auto;
+            width: 80%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #4b2e2e;
+            color: white;
+        }
+
+        .qty-btn {
+            padding: 5px 10px;
+            background: #a67c52;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 2px;
+        }
+
+        .remove {
+            color: red;
+            text-decoration: none;
+        }
+
+        .total {
+            margin-top: 20px;
+            font-size: 22px;
+            color: #4b2e2e;
+        }
+
+        /* NEW BUTTON STYLING */
+        .checkout-btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #a67c52;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .checkout-btn:hover {
+            background: #8c6239;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .actions {
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Your Cart 🛒</h1>
+
+    {% if cart_items %}
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Action</th>
+        </tr>
+
+        {% for item in cart_items %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>
+                <a href="/decrease/{{ item.id }}" class="qty-btn">-</a>
+                {{ item.qty }}
+                <a href="/increase/{{ item.id }}" class="qty-btn">+</a>
+            </td>
+            <td>₹{{ item.total }}</td>
+            <td>
+                <a href="/remove/{{ item.id }}" class="remove">Remove</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- TOTAL + CHECKOUT -->
+    <div class="total">
+        Grand Total: ₹{{ total }}
+    </div>
+
+    <div class="actions">
+        <a href="/">
+            <button class="checkout-btn">← Continue Shopping</button>
+        </a>
+
+        <a href="/checkout">
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </a>
+    </div>
+
+    {% else %}
+    <p>Your cart is empty</p>
+
+    <br>
+    <a href="/">
+        <button class="checkout-btn">Start Shopping</button>
+    </a>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
